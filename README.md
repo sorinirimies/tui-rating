@@ -4,7 +4,7 @@
 [![Documentation](https://docs.rs/tui-rating/badge.svg)](https://docs.rs/tui-rating)
 [![tui-rating installs](https://img.shields.io/crates/d/tui-rating?label=tui-rating%20installs&logo=rust&color=orange)](https://crates.io/crates/tui-rating)
 [![CI](https://github.com/sorinirimies/tui-rating/actions/workflows/ci.yml/badge.svg)](https://github.com/sorinirimies/tui-rating/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
 [![Audit](https://github.com/sorinirimies/tui-rating/actions/workflows/security.yml/badge.svg)](https://github.com/sorinirimies/tui-rating/actions/workflows/security.yml)
 [![Fuzz](https://github.com/sorinirimies/tui-rating/actions/workflows/fuzz.yml/badge.svg)](https://github.com/sorinirimies/tui-rating/actions/workflows/fuzz.yml)
 
@@ -329,4 +329,6 @@ cargo +nightly fuzz run render_rating
 
 ## 📄 License
 
-MIT © Sorin Albu-Irimies
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT license](LICENSE) at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this work, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
