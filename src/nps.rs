@@ -205,7 +205,11 @@ impl NpsSummary {
     /// The NPS (`None` without answers).
     pub fn score(&self) -> Option<f64> {
         let t = self.total();
-        (t > 0).then(|| (self.promoters as f64 - self.detractors as f64) / t as f64 * 100.0)
+        if t == 0 {
+            None
+        } else {
+            Some((self.promoters as f64 - self.detractors as f64) / t as f64 * 100.0)
+        }
     }
 
     /// Share of each bucket `[detractors, passives, promoters]` in `0..=1`.

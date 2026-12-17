@@ -235,7 +235,11 @@ impl<'a> ThumbsRating<'a> {
     /// Share of up votes in `0..=1` (`None` without votes).
     pub fn ratio(&self) -> Option<f64> {
         let t = self.up.saturating_add(self.down);
-        (t > 0).then(|| self.up as f64 / t as f64)
+        if t == 0 {
+            None
+        } else {
+            Some(self.up as f64 / t as f64)
+        }
     }
 
     fn net_text(&self) -> String {
