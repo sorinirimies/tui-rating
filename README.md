@@ -314,6 +314,10 @@ just vhs-all       # regenerate demo GIFs (needs vhs)
 just bump 0.3.0    # bump version, changelog, tag
 ```
 
+The render benchmark covers horizontal and vertical ratings and hit-testing both
+within and beyond the inline capacity of the internal row metadata. The metadata
+spills to the heap for larger rows; this does not change item order or hit results.
+
 All automation lives in [`scripts/`](scripts/) and is written in Nushell. CI runs on both GitHub Actions (`.github/workflows`) and Gitea Actions (`.gitea/workflows`). Changelogs are generated with [git-cliff](https://git-cliff.org).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

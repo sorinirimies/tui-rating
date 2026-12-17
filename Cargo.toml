@@ -27,6 +27,8 @@ exclude = [
 ]
 
 [dependencies]
+# Inline the usual five hit-test entries per rating row.
+smallvec = "1"
 ratatui = { version = "0.30", default-features = false }
 tui-nuances = { version = "0.1.14", optional = true }
 serde = { version = "1", features = ["derive"], optional = true }

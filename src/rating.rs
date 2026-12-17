@@ -2,6 +2,8 @@
 
 use std::{fmt, sync::Arc};
 
+use smallvec::{SmallVec, smallvec};
+
 use ratatui::{
     buffer::Buffer,
     layout::{Alignment, Rect},
@@ -165,7 +167,7 @@ fn to_u16(n: usize) -> u16 {
 struct Row<'a> {
     line: Line<'a>,
     /// `(logical item index, x offset within the line, width)`.
-    items: Vec<(usize, u16, u16)>,
+    items: SmallVec<[(usize, u16, u16); 5]>,
 }
 
 impl<'a> Rating<'a> {
@@ -691,7 +693,7 @@ impl<'a> Rating<'a> {
         match self.orientation {
             Orientation::Horizontal => {
                 let mut spans: Vec<Span<'a>> = Vec::new();
-                let mut items = Vec::new();
+                let mut items = SmallVec::new();
                 let mut x: u16 = 0;
                 if focus {
                     spans.push(Span::styled("[", self.focus_style));
@@ -730,7 +732,7 @@ impl<'a> Rating<'a> {
                 let mut rows = Vec::new();
                 let plain = |s: String, st: Style, a: Alignment| Row {
                     line: Line::from(Span::styled(s, st)).alignment(a),
-                    items: Vec::new(),
+                    items: SmallVec::new(),
                 };
                 if let Some(l) = label_before {
                     rows.push(plain(l.trim_end().to_string(), label_style, self.alignment));
@@ -752,7 +754,7 @@ impl<'a> Rating<'a> {
                     spans.push(Span::styled(glyph, style));
                     rows.push(Row {
                         line: Line::from(spans).alignment(self.alignment),
-                        items: vec![(i, off, iw)],
+                        items: smallvec![(i, off, iw)],
                     });
                 }
                 if self.show_value {
@@ -1343,6 +1345,25 @@ mod tests {
         // degenerate
         assert_eq!(Rating::new(0.0, 0).item_at(area, 2, 1), None);
         assert_eq!(r.item_at(Rect::new(0, 0, 0, 0), 0, 0), None);
+    }
+
+    #[test]
+    fn hit_testing_across_inline_capacity() {
+        let area = Rect::new(0, 0, 20, 20);
+        for count in [0, 1, 5, 6, 12] {
+            for reversed in [false, true] {
+                let horizontal = Rating::new(0.0, count).gap(0).reversed(reversed);
+                let vertical = horizontal.clone().orientation(Orientation::Vertical);
+                for pos in 0..count {
+                    let h = if reversed { count - 1 - pos } else { pos };
+                    let v = if reversed { pos } else { count - 1 - pos };
+                    assert_eq!(horizontal.item_at(area, pos as u16, 0), Some(h));
+                    assert_eq!(vertical.item_at(area, 0, pos as u16), Some(v));
+                }
+                assert_eq!(horizontal.item_at(area, count as u16, 0), None);
+                assert_eq!(vertical.item_at(area, 0, count as u16), None);
+            }
+        }
     }
 
     #[test]

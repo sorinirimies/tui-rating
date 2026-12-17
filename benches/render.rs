@@ -55,6 +55,14 @@ fn bench(c: &mut Criterion) {
         let r = Rating::new(3.0, 5);
         b.iter(|| r.value_at(area, black_box(4), 0))
     });
+    c.bench_function("value_at_spilled", |b| {
+        let r = Rating::new(3.0, 10);
+        b.iter(|| r.value_at(area, black_box(4), 0))
+    });
+    c.bench_function("value_at_vertical", |b| {
+        let r = Rating::new(3.0, 10).orientation(tui_rating::Orientation::Vertical);
+        b.iter(|| r.value_at(area, black_box(0), black_box(0)))
+    });
     c.bench_function("state_animation", |b| {
         b.iter(|| {
             let mut s = RatingState::new(0.0, 5);
